@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-090110-00B5-FicarraComponentwiseDiscretePolymatroidBaseKoszul",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $K$ be a field, $n\\ge 1$, and $P\\subseteq\\mathbb N^n$ a componentwise discrete polymatroid on $[n]$. Is the base algebra $K[F(P)]=K[x^at:a\\in F(P)]\\subseteq K[x_1,\\ldots,x_n,t]$ Koszul in its standard $t$-grading for every such $K$ and $P$?",
+          "title": "Koszulness of base algebras of componentwise discrete polymatroids (Ficarra, Question 4.4)",
+          "value": "The question asks whether exchange in the degree layers of the facet ideal forces a linear resolution of the graded residue field of the base algebra."
+        },
+        "zh": {
+          "statement": "设 $K$ 为域，$n\\ge 1$，$P\\subseteq\\mathbb N^n$ 是顶点集为 $[n]$ 的分次离散多拟阵。对任意这样的 $K$ 和 $P$，基代数 $K[F(P)]=K[x^at:a\\in F(P)]\\subseteq K[x_1,\\ldots,x_n,t]$在标准 $t$ 分次下是否为 Koszul 代数？",
+          "title": "分次离散多拟阵的基代数是否为 Koszul 代数（Ficarra 问题 4.4）",
+          "value": "此题询问极大面理想各次数层的交换条件能否保证基代数的分次剩余域具有线性自由分解。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Antonino Ficarra"
+        ],
+        "locator": "arXiv:2312.13006v2, §4, Question 4.4, printed and PDF p. 7, base-algebra clause. The definitions of P and F(P) are in §4, p. 6. The definition of the base algebra immediately precedes Questions 4.3 and 4.4.",
+        "path": "README.md",
+        "prior_credit": "Ficarra posed the base-algebra question. The pinned TrureTuring note gives a two-variable counterexample over every field, with a minimal quintic relation, and derives a separate obstruction from Bandari and Herzog’s earlier Example 3.3.",
+        "revision": "4548afbe370f9c989ad9545ebd35f72c0e229eb5",
+        "sha256": "e81b61159e37f001740b7d39a8fb3f2a9c1b3daac289066b29b242192b33fcfb"
+      },
+      "state": "preparing",
+      "target_digest": "ed4fdd2ae18a90324a9b5bb4eb3ef8a9526cbc29ae64fd89547fbaa197a6f6d0"
+    }
+  }
 }
