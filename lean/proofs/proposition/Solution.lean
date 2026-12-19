@@ -1,6 +1,5 @@
 import Target
 
-universe u
 
 private def cdpVec (x y : ℕ) : Fin 2 → ℕ :=
   fun i => if i = 0 then x else y
@@ -194,11 +193,11 @@ private lemma cdp_pair_eq_two_e (x y : ℕ × (Fin 2 → ℕ))
   simp [hx2, hy2, cdpVec] at h20 h21
   exact ⟨Prod.ext hx1 hx2, Prod.ext hy1 hy2⟩
 
-private noncomputable def cdpPhi {K : Type u} [Field K]
+private noncomputable def cdpPhi {K : Type*} [Field K]
     (chain : List (ℕ × (Fin 2 → ℕ)) →₀ K) : K :=
   chain [cdpE, cdpE + cdpE] + chain [cdpE + cdpE, cdpE]
 
-private lemma cdpPhi_single {K : Type u} [Field K]
+private lemma cdpPhi_single {K : Type*} [Field K]
     (w : List (ℕ × (Fin 2 → ℕ))) (c : K) :
     cdpPhi (Finsupp.single w c) =
       (if w = [cdpE, cdpE + cdpE] then c else 0) +
@@ -206,17 +205,17 @@ private lemma cdpPhi_single {K : Type u} [Field K]
   classical
   simp [cdpPhi, Finsupp.single_apply]
 
-private lemma cdpPhi_add {K : Type u} [Field K]
+private lemma cdpPhi_add {K : Type*} [Field K]
     (c1 c2 : List (ℕ × (Fin 2 → ℕ)) →₀ K) :
     cdpPhi (c1 + c2) = cdpPhi c1 + cdpPhi c2 := by
   simp [cdpPhi]
   ring
 
-private lemma cdpPhi_zero {K : Type u} [Field K] :
+private lemma cdpPhi_zero {K : Type*} [Field K] :
     cdpPhi (0 : List (ℕ × (Fin 2 → ℕ)) →₀ K) = 0 := by
   simp [cdpPhi]
 
-private lemma cdpPhi_sum {K : Type u} [Field K] {ι : Type*} (s : Finset ι)
+private lemma cdpPhi_sum {K : Type*} [Field K] {ι : Type*} (s : Finset ι)
     (f : ι → List (ℕ × (Fin 2 → ℕ)) →₀ K) :
     cdpPhi (s.sum f) = s.sum (fun i => cdpPhi (f i)) := by
   classical
@@ -225,7 +224,7 @@ private lemma cdpPhi_sum {K : Type u} [Field K] {ι : Type*} (s : Finset ι)
   | insert a s ha ih =>
     rw [Finset.sum_insert ha, Finset.sum_insert ha, cdpPhi_add, ih]
 
-private lemma cdp_not_koszul (K : Type u) [Field K] :
+private lemma cdp_not_koszul (K : Type*) [Field K] :
     ¬ ficarraBaseAlgebraIsKoszul K cdpP := by
   classical
   intro hK
@@ -362,6 +361,6 @@ private lemma cdp_not_koszul (K : Type u) [Field K] :
   rw [hpre_bd, hphi_cyc] at hphi_bd
   exact neg_ne_zero.mpr one_ne_zero hphi_bd
 
-theorem wishpool_disproof : ¬ wishpool_target_prop.{u} := by
+theorem wishpool_disproof : ¬ wishpool_target_prop := by
   intro h
-  exact cdp_not_koszul (ULift.{u} ℚ) (h (ULift.{u} ℚ) 2 (by decide) cdpP cdp_isCDP)
+  exact cdp_not_koszul (ULift ℚ) (h (ULift ℚ) 2 (by decide) cdpP cdp_isCDP)
